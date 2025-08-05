@@ -1,0 +1,38 @@
+# Google Ads API Configuration Template
+# Copy this to google-ads.yaml and fill in your credentials
+
+# Required: Your Google Ads API developer token
+# Get this from: https://ads.google.com/intl/en/home/tools/ads-api/
+developer_token: INSERT_DEVELOPER_TOKEN_HERE
+
+# Required: OAuth2 client credentials  
+# Get these from: https://console.cloud.google.com/
+client_id: INSERT_CLIENT_ID_HERE
+client_secret: INSERT_CLIENT_SECRET_HERE
+
+# Required: OAuth2 refresh token
+# Generate this using: python -m google.ads.googleads.examples.authentication.generate_user_credentials
+refresh_token: INSERT_REFRESH_TOKEN_HERE
+
+# Optional: Login customer ID (for manager accounts)
+# login_customer_id: INSERT_LOGIN_CUSTOMER_ID_HERE
+
+# Optional: Use proto-plus (recommended)
+use_proto_plus: True
+
+# Optional: Logging configuration
+logging:
+  version: 1
+  disable_existing_loggers: False
+  formatters:
+    default_fmt:
+      format: '[%(asctime)s - %(name)s - %(levelname)s] %(message)s'
+      datefmt: '%Y-%m-%d %H:%M:%S'
+  handlers:
+    default_handler:
+      class: logging.StreamHandler
+      formatter: default_fmt
+  loggers:
+    google.ads.googleads.client:
+      level: INFO
+      handlers: [default_handler]

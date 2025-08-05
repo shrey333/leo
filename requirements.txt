@@ -1,0 +1,14 @@
+# Core dependencies
+python-dotenv
+pydantic
+
+# Google Ads API
+google-ads
+
+# LangGraph and LangChain
+langgraph
+langchain-core
+langchain-google-genai
+
+# Google Generative AI
+google-generativeai
